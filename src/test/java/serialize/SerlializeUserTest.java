@@ -121,6 +121,7 @@ public class SerlializeUserTest {
                 .log().all()
                 .statusCode(201)
                 .extract().response();
+        System.out.println("Hello");
         System.out.println("Ответ"  + response.getBody().asString());
         String jsonResponse = response.getBody().asString();
         RegisterTestResponce registerTestResponce = objectMapper.readValue(jsonResponse, RegisterTestResponce.class);

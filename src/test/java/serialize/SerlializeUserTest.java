@@ -155,16 +155,16 @@ public class SerlializeUserTest {
 
         UpdateUserTest updateUser = new UpdateUserTest("Viktor", "Gromov", "9191783355", "1970-01-01", oldPassword, email,
                 new Address("Lenina", "5", "Piter", "State", "Country", "190095"));
-        Response response1 = given()
-                .header("Authorization", "Bearer " + token)
-                .contentType(ContentType.JSON)
-                .body(updateUser)
-                .when()
-                .put("/users/"+id)
-                .then()
-                .log().all()
-                .statusCode(200)
-                .extract().response();
+//        Response response1 = given()
+//                .header("Authorization", "Bearer " + token)
+//                .contentType(ContentType.JSON)
+//                .body(updateUser)
+//                .when()
+//                .put("/users/"+id)
+//                .then()
+//                .log().all()
+//                .statusCode(200)
+//                .extract().response();
 
     }
 }

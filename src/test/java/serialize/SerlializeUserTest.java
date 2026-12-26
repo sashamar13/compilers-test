@@ -107,7 +107,7 @@ public class SerlializeUserTest {
                 .extract().response();
     }
     @Test
-    public void updateUser () throws Exception {
+    public void updateUser1 () throws Exception {
         String email = "test_user_" + System.currentTimeMillis() + "@mail.ru";
         String oldPassword = "HelloWsxedc123!!!";
         RegisterTest newUser = new RegisterTest ("Ivan", "Ivanov", "9191783355", "1970-01-01", oldPassword, email,

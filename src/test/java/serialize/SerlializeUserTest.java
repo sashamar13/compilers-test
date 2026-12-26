@@ -134,6 +134,7 @@ public class SerlializeUserTest {
         System.out.println("Pivo");
         System.out.println("Vodka");
         System.out.println("Touareg");
+        System.out.println("NewYear");
         System.out.println("Ответ"  + response.getBody().asString());
         String jsonResponse = response.getBody().asString();
         RegisterTestResponce registerTestResponce = objectMapper.readValue(jsonResponse, RegisterTestResponce.class);

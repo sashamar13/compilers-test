@@ -121,6 +121,15 @@ public class SerlializeUserTest {
                 .log().all()
                 .statusCode(201)
                 .extract().response();
+        Response response1 = given()
+                .contentType(ContentType.JSON)
+                .body(newUser)
+                .when()
+                .post("/users/register")
+                .then()
+                .log().all()
+                .statusCode(201)
+                .extract().response();
         System.out.println("Hello");
         System.out.println("Pivo");
         System.out.println("Vodka");

@@ -16,12 +16,12 @@ public class SerlializeUserTest {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @BeforeEach
-    public void setUp() {
+    public void setUp0() {
         RestAssured.baseURI = BaseUrl.BASE_URL;
     }
 
     @Test
-    public void testLoginAndDeserialize() throws Exception {
+    public void testLoginAndDeserialize12() throws Exception {
         LoginTestRequest loginTestRequest = new LoginTestRequest("customer@practicesoftwaretesting.com", "welcome01");
        // String jsonRequest = objectMapper.writeValueAsString(loginTestRequest);
       //  System.out.println(jsonRequest);
@@ -62,7 +62,7 @@ public class SerlializeUserTest {
         System.out.println("Ответ"  + response.getBody().asString());
     }
     @Test
-    public void changePassword() throws Exception {
+    public void changePassword1() throws Exception {
         String email = "test_user_" + System.currentTimeMillis() + "@mail.ru";
         String oldPassword = "HelloWsxedc123!!!";
         RegisterTest newUser = new RegisterTest ("Ivan", "Ivanov", "9191783355", "1970-01-01", oldPassword, email,
@@ -107,7 +107,7 @@ public class SerlializeUserTest {
                 .extract().response();
     }
     @Test
-    public void updateUser () throws Exception {
+    public void updateUser32 () throws Exception {
         String email = "test_user_" + System.currentTimeMillis() + "@mail.ru";
         String oldPassword = "HelloWsxedc123!!!";
         RegisterTest newUser = new RegisterTest ("Ivan", "Ivanov", "9191783355", "1970-01-01", oldPassword, email,

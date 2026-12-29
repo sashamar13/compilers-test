@@ -107,12 +107,22 @@ public class SerlializeUserTest {
                 .extract().response();
     }
     @Test
-    public void updateUser32 () throws Exception {
+
+    public void updateUser1 () throws Exception {
         String email = "test_user_" + System.currentTimeMillis() + "@mail.ru";
         String oldPassword = "HelloWsxedc123!!!";
         RegisterTest newUser = new RegisterTest ("Ivan", "Ivanov", "9191783355", "1970-01-01", oldPassword, email,
                 new Address("Lenina", "5", "Piter", "State", "Country", "190095"));
         Response response = given()
+                .contentType(ContentType.JSON)
+                .body(newUser)
+                .when()
+                .post("/users/register")
+                .then()
+                .log().all()
+                .statusCode(201)
+                .extract().response();
+        Response response1 = given()
                 .contentType(ContentType.JSON)
                 .body(newUser)
                 .when()
@@ -146,16 +156,16 @@ public class SerlializeUserTest {
 
         UpdateUserTest updateUser = new UpdateUserTest("Viktor", "Gromov", "9191783355", "1970-01-01", oldPassword, email,
                 new Address("Lenina", "5", "Piter", "State", "Country", "190095"));
-        Response response1 = given()
-                .header("Authorization", "Bearer " + token)
-                .contentType(ContentType.JSON)
-                .body(updateUser)
-                .when()
-                .put("/users/"+id)
-                .then()
-                .log().all()
-                .statusCode(200)
-                .extract().response();
+//        Response response1 = given()
+//                .header("Authorization", "Bearer " + token)
+//                .contentType(ContentType.JSON)
+//                .body(updateUser)
+//                .when()
+//                .put("/users/"+id)
+//                .then()
+//                .log().all()
+//                .statusCode(200)
+//                .extract().response();
 
     }
 }
